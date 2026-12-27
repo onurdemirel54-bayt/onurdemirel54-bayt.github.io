@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumenaze: 3D Memory Maze</title>
+<meta name="description" content="Memorize the labyrinth from above, then dive into the 3D mist before your light fades. 100 levels across 4 ancient eras. Fully offline, no forced ads, no account needed.">
+<meta name="apple-itunes-app" content="app-id=6830765090">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lumenaze: 3D Memory Maze">
+<meta property="og:description" content="Memorize the labyrinth from above, then dive into the 3D mist before your light fades. 100 levels across 4 ancient eras. Fully offline, no forced ads, no account needed.">
+<meta property="og:image" content="https://onurdemirel54-bayt.github.io/lumenaze/img/og.jpg">
+<meta property="og:url" content="https://onurdemirel54-bayt.github.io/lumenaze/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<style>
+:root{--bg:#0b0f16;--panel:#121824;--line:#2a3140;--ink:#e9e4d6;--muted:#8f96a3;--gold:#f0c46b;--gold-rgb:240,196,107}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;font:600 20px/1 Georgia,serif;letter-spacing:.16em;color:var(--gold);text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:10px}
+.langs{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.langs button{font:600 13px/1 inherit;color:var(--muted);background:none;border:1px solid transparent;border-radius:999px;padding:8px 10px;cursor:pointer;min-height:34px}
+.langs button[aria-pressed="true"]{color:var(--gold);border-color:rgba(var(--gold-rgb),.45)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:36px 0 64px}
+.sub{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+h1{font:600 clamp(34px,5.4vw,58px)/1.08 Georgia,"Hiragino Mincho ProN",serif;margin:0 0 22px;color:#fff}
+h1 span{display:block}
+h1 span+span{color:var(--gold)}
+.promo{font-size:19px;color:#cfc9ba;margin:0 0 28px;max-width:34em}
+.cta{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:#17130a;font-weight:700;font-size:18px;text-decoration:none;padding:15px 24px;border-radius:14px;min-height:54px;box-shadow:0 10px 36px rgba(var(--gold-rgb),.22)}
+.cta svg{width:22px;height:22px;flex:none}
+.note{display:block;margin-top:12px;color:var(--muted);font-size:14px}
+.phone{justify-self:center;width:min(300px,78vw);aspect-ratio:886/1920;border-radius:38px;border:7px solid #1b2230;background:#000;overflow:hidden;box-shadow:0 0 0 1px #313a4c,0 30px 90px rgba(0,0,0,.6),0 0 80px rgba(var(--gold-rgb),.13)}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font:600 clamp(22px,3vw,30px)/1.25 Georgia,"Hiragino Mincho ProN",serif;color:var(--gold);margin:0 0 26px;letter-spacing:.02em}
+.hook{font:400 clamp(21px,3vw,30px)/1.45 Georgia,"Hiragino Mincho ProN",serif;color:#fff;margin:0;max-width:26em}
+.hook span{display:block}
+.hook span:last-child{color:var(--gold)}
+.strip{display:flex;gap:16px;overflow-x:auto;padding:4px 22px 18px;margin:0 -22px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.strip img{flex:none;width:232px;aspect-ratio:1320/2868;border-radius:18px;scroll-snap-align:start;background:var(--panel)}
+.eras{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.eras li{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.eras b{display:block;color:#fff;font:600 18px/1.3 Georgia,"Hiragino Mincho ProN",serif;margin-bottom:6px}
+.eras span{color:#cfc9ba}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two section{border:0;padding:0}
+ul.list{margin:0;padding:0;list-style:none}
+ul.list li{padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative}
+ul.list li::before{content:"";position:absolute;left:4px;top:1.05em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.end{text-align:center}
+.end p{font:400 clamp(22px,3.2vw,32px)/1.4 Georgia,"Hiragino Mincho ProN",serif;margin:0 0 30px;color:#fff}
+.end p span{display:block}
+footer{border-top:1px solid var(--line);padding:30px 0 56px;color:var(--muted);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:14px}
+footer small{display:block;line-height:1.5}
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;gap:36px;padding:16px 0 48px;text-align:center}
+  .promo{margin-left:auto;margin-right:auto}
+  .eras,.two{grid-template-columns:1fr}
+  .two{gap:44px}
+  header{flex-direction:column;align-items:center}
+  .langs{justify-content:center}
+  section{padding:44px 0}
+  .strip img{width:200px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="./"><img src="img/icon.png" alt="" width="40" height="40">LUMENAZE</a>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" lang="en">English</button><button type="button" data-lang="tr" aria-pressed="false" lang="tr">Türkçe</button><button type="button" data-lang="es" aria-pressed="false" lang="es">Español</button><button type="button" data-lang="fr" aria-pressed="false" lang="fr">Français</button><button type="button" data-lang="de" aria-pressed="false" lang="de">Deutsch</button><button type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button></div>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <p class="sub" data-t="subtitle">Ancient Labyrinth Brain Puzzle</p>
+    <h1><span data-t="head.0">Memorize the maze.</span><span data-t="head.1">Now trust your memory.</span></h1>
+    <p class="promo" data-t="promo">Memorize the labyrinth from above, then dive into the 3D mist before your light fades. 100 levels across 4 ancient eras. Fully offline, no forced ads, no account needed.</p>
+    <a class="cta" href="https://apps.apple.com/app/apple-store/id6830765090?pt=129225851&ct=site&mt=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span data-t="ui.cta">Download on the App Store</span></a>
+    <span class="note" data-t="ui.note">Free · iPhone</span>
+  </div>
+  <div class="phone"><video id="vid" src="video/en.mp4" poster="video/en.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+</div>
+
+<section>
+  <p class="hook"><span data-t="hook.0">You have seconds to memorize the maze.</span><span data-t="hook.1">Then the camera dives between its walls.</span><span data-t="hook.2">Can you find the exit before your light fades?</span></p>
+</section>
+
+<section aria-labelledby="shots">
+  <h2 id="shots" data-t="ui.shots">Screenshots</h2>
+  <div class="strip"><img data-shot="1" src="img/en/1.jpg" alt="Memorize the maze" width="560" height="1217" loading="lazy"><img data-shot="2" src="img/en/2.jpg" alt="Now trust your memory" width="560" height="1217" loading="lazy"><img data-shot="3" src="img/en/3.jpg" alt="Evade the Minotaur's shadow" width="560" height="1217" loading="lazy"><img data-shot="4" src="img/en/4.jpg" alt="Explore 4 ancient eras" width="560" height="1217" loading="lazy"><img data-shot="5" src="img/en/5.jpg" alt="New mechanics in every era" width="560" height="1217" loading="lazy"><img data-shot="6" src="img/en/6.jpg" alt="Master 100 levels" width="560" height="1217" loading="lazy"><img data-shot="7" src="img/en/7.jpg" alt="Escape into the light" width="560" height="1217" loading="lazy"><img data-shot="8" src="img/en/8.jpg" alt="Offline · No forced ads" width="560" height="1217" loading="lazy"></div>
+</section>
+
+<section aria-labelledby="eras">
+  <h2 id="eras" data-t="erasTitle">100 LEVELS ACROSS FOUR ANCIENT ERAS</h2>
+  <ul class="eras"><li><b data-t="eras.0.name">Göbeklitepe &amp; Çatalhöyük</b><span data-t="eras.0.text">Rotating stone pillars open one passage and close another.</span></li><li><b data-t="eras.1.name">Sumer &amp; Babylon</b><span data-t="eras.1.text">Pressure plates send water from one canal to another.</span></li><li><b data-t="eras.2.name">Ancient Egypt</b><span data-t="eras.2.text">Touch the sun disk and reach the gate before it closes.</span></li><li><b data-t="eras.3.name">Minoan Crete &amp; Ancient Greece</b><span data-t="eras.3.text">Stay clear of the Minotaur's shadow. It drains your light on contact.</span></li></ul>
+</section>
+
+<section>
+  <div class="two">
+    <section aria-labelledby="master"><h2 id="master" data-t="masterTitle">MASTER EVERY MAZE</h2><ul class="list"><li data-t="master.0">Earn up to three stars per level.</li><li data-t="master.1">Beat the Temple Master's time.</li><li data-t="master.2">Watch a fast overhead replay of your run.</li><li data-t="master.3">Unlock 12 orb appearances.</li><li data-t="master.4">Follow your journey on the map.</li></ul></section>
+    <section aria-labelledby="terms"><h2 id="terms" data-t="termsTitle">PLAY ON YOUR TERMS</h2><ul class="list"><li data-t="terms.0">Plays offline, in portrait or landscape.</li><li data-t="terms.1">No account, no subscription.</li><li data-t="terms.2">No forced ads and no banners.</li><li data-t="terms.3">Rewarded videos and in-app purchases are optional.</li></ul></section>
+  </div>
+</section>
+
+<section class="end">
+  <p><span data-t="closing.0">Take one last look at the maze.</span><span data-t="closing.1">Then trust your memory.</span></p>
+  <a class="cta" href="https://apps.apple.com/app/apple-store/id6830765090?pt=129225851&ct=site&mt=8"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg><span data-t="ui.cta">Download on the App Store</span></a>
+  <span class="note" data-t="ui.note">Free · iPhone</span>
+</section>
+</main>
+
+<footer>
+  <nav>
+    <a href="https://onurdemirel54-bayt.github.io/lumenaze-privacy/" data-t="ui.privacy">Privacy Policy</a>
+    <a href="https://onurdemirel54-bayt.github.io/lumenaze-privacy/support.html" data-t="ui.support">Support</a>
+    <a href="press.html" data-t="ui.press">Press kit</a>
+    <a href="mailto:onurdemirelapps@gmail.com" data-t="ui.contact">Contact</a>
+  </nav>
+  <small>© 2026 Onur Demirel. Apple, iPhone and App Store are trademarks of Apple Inc.</small>
+</footer>
+</div>
+<script>
+const D={"en":{"name":"Lumenaze: 3D Memory Maze","subtitle":"Ancient Labyrinth Brain Puzzle","promo":"Memorize the labyrinth from above, then dive into the 3D mist before your light fades. 100 levels across 4 ancient eras. Fully offline, no forced ads, no account needed.","head":["Memorize the maze","Now trust your memory"],"hook":["You have seconds to memorize the maze.","Then the camera dives between its walls.","Can you find the exit before your light fades?"],"erasTitle":"100 LEVELS ACROSS FOUR ANCIENT ERAS","eras":[{"name":"Göbeklitepe & Çatalhöyük","text":"Rotating stone pillars open one passage and close another."},{"name":"Sumer & Babylon","text":"Pressure plates send water from one canal to another."},{"name":"Ancient Egypt","text":"Touch the sun disk and reach the gate before it closes."},{"name":"Minoan Crete & Ancient Greece","text":"Stay clear of the Minotaur's shadow. It drains your light on contact."}],"masterTitle":"MASTER EVERY MAZE","master":["Earn up to three stars per level.","Beat the Temple Master's time.","Watch a fast overhead replay of your run.","Unlock 12 orb appearances.","Follow your journey on the map."],"termsTitle":"PLAY ON YOUR TERMS","terms":["Plays offline, in portrait or landscape.","No account, no subscription.","No forced ads and no banners.","Rewarded videos and in-app purchases are optional."],"closing":["Take one last look at the maze.","Then trust your memory."],"caps":["Memorize the maze","Now trust your memory","Evade the Minotaur's shadow","Explore 4 ancient eras","New mechanics in every era","Master 100 levels","Escape into the light","Offline · No forced ads"],"ui":{"cta":"Download on the App Store","note":"Free · iPhone","privacy":"Privacy Policy","support":"Support","press":"Press kit","contact":"Contact","shots":"Screenshots"}},"tr":{"name":"Lumenaze: Hafıza & 3D Labirent","subtitle":"Antik Zeka ve Bulmaca Oyunu","promo":"Labirenti kuş bakışı aklına kazı, sonra sisin içine dal ve ışığın sönmeden çıkışa ulaş. 4 antik çağda 100 bölüm. Çevrimdışı, zorunlu reklam yok, hesap gerekmez.","head":["Labirenti ezberle","Şimdi hafızana güven"],"hook":["Labirenti ezberlemek için birkaç saniyen var.","Sonra kamera taş duvarların arasına dalıyor.","Işığın sönmeden çıkışı bulabilir misin?"],"erasTitle":"4 ANTİK ÇAĞDA 100 BÖLÜM","eras":[{"name":"Göbeklitepe ve Çatalhöyük","text":"Dönen taş sütunlar bir geçidi açarken öbürünü kapatır."},{"name":"Sümer ve Babil","text":"Basınç plakaları suyu bir kanaldan öbürüne akıtır."},{"name":"Antik Mısır","text":"Güneş diskine dokun ve kapı kapanmadan geç."},{"name":"Minos ve Antik Yunan","text":"Koridorlarda devriye gezen Minotor'un gölgesinden uzak dur. Değerse ışığını emer."}],"masterTitle":"HER LABİRENTİN USTASI OL","master":["Her bölümde üç yıldıza kadar kazan.","Tapınak Ustası'nın süresini geç.","Koşunun hızlandırılmış tekrarını kuş bakışı izle.","12 küre görünümünün kilidini aç.","Yolculuk haritasında ilerleyişini izle."],"termsTitle":"İSTEDİĞİN GİBİ OYNA","terms":["İnternetsiz çalışır; dikey ya da yatay oynanır.","Hesap yok, abonelik yok.","Zorunlu reklam ve banner yok.","Ödüllü videolar ve uygulama içi satın alımlar isteğe bağlıdır."],"closing":["Labirente son bir kez bak.","Sonra hafızana güven."],"caps":["Labirenti ezberle","Şimdi hafızana güven","Minotor'un gölgesinden kaç","4 antik çağı keşfet","Her çağda yeni mekanik","100 bölümde ustalaş","Aydınlığa ulaş","Çevrimdışı · Zorunlu reklam yok"],"ui":{"cta":"App Store'dan indirin","note":"Ücretsiz · iPhone","privacy":"Gizlilik Politikası","support":"Destek","press":"Basın dosyası","contact":"İletişim","shots":"Ekran görüntüleri"}},"es":{"name":"Lumenaze: Laberinto de Memoria","subtitle":"Puzle 3D: reto mental antiguo","promo":"Memoriza el laberinto desde arriba y adéntrate en la niebla antes de que se apague tu luz. 100 niveles en 4 eras antiguas. Sin conexión ni cuenta, sin anuncios forzosos.","head":["Memoriza el laberinto","Ahora confía en tu memoria"],"hook":["Tienes unos segundos para memorizar el laberinto.","Después, la cámara se adentra entre sus muros.","¿Encontrarás la salida antes de que se apague tu luz?"],"erasTitle":"100 NIVELES EN CUATRO ERAS ANTIGUAS","eras":[{"name":"Göbeklitepe y Çatalhöyük","text":"Pilares de piedra giratorios que abren un paso y cierran otro."},{"name":"Sumer y Babilonia","text":"Placas de presión que llevan el agua de un canal a otro."},{"name":"Antiguo Egipto","text":"Toca el disco solar y llega a la puerta antes de que se cierre."},{"name":"Creta minoica y Antigua Grecia","text":"Evita la sombra del Minotauro. Si te toca, absorbe tu luz."}],"masterTitle":"DOMINA CADA LABERINTO","master":["Consigue hasta tres estrellas por nivel.","Supera el tiempo del Maestro del Templo.","Mira la repetición acelerada de tu carrera desde arriba.","Desbloquea 12 aspectos para tu esfera.","Sigue tu viaje en el mapa."],"termsTitle":"JUEGA A TU MANERA","terms":["Funciona sin conexión, en vertical u horizontal.","Sin cuenta y sin suscripción.","Sin anuncios forzosos ni banners.","Los vídeos con recompensa y las compras dentro de la app son opcionales."],"closing":["Echa un último vistazo al laberinto.","Después, confía en tu memoria."],"caps":["Memoriza el laberinto","Ahora confía en tu memoria","Esquiva la sombra del Minotauro","Explora 4 eras antiguas","Nuevas mecánicas en cada era","Domina 100 niveles","Escapa hacia la luz","Sin conexión · Sin anuncios forzosos"],"ui":{"cta":"Consíguelo en el App Store","note":"Gratis · iPhone","privacy":"Política de Privacidad","support":"Soporte","press":"Kit de prensa","contact":"Contacto","shots":"Capturas"}},"fr":{"name":"Lumenaze : Labyrinthe 3D","subtitle":"Casse-tête de mémoire visuelle","promo":"Mémorise le labyrinthe d'en haut, puis plonge dans la brume avant que ta lumière ne s'éteigne. 100 niveaux, 4 ères antiques. Hors ligne, sans compte et sans pub imposée.","head":["Mémorise le labyrinthe","Fie-toi à ta mémoire"],"hook":["Tu as quelques secondes pour mémoriser le labyrinthe.","Puis la caméra plonge entre ses murs.","Trouveras-tu la sortie avant que ta lumière ne s'éteigne ?"],"erasTitle":"100 NIVEAUX À TRAVERS QUATRE ÈRES ANTIQUES","eras":[{"name":"Göbeklitepe et Çatalhöyük","text":"Des piliers de pierre pivotants ouvrent un passage et en ferment un autre."},{"name":"Sumer et Babylone","text":"Des plaques de pression envoient l'eau d'un canal à l'autre."},{"name":"Égypte antique","text":"Touche le disque solaire et atteins la porte avant qu'elle ne se referme."},{"name":"Crète minoenne et Grèce antique","text":"Évite l'ombre du Minotaure. À son contact, elle absorbe ta lumière."}],"masterTitle":"MAÎTRISE CHAQUE LABYRINTHE","master":["Gagne jusqu'à trois étoiles par niveau.","Bats le temps du Maître du Temple.","Regarde le replay accéléré de ta course, vu d'en haut.","Débloque 12 apparences pour ton orbe.","Suis ton voyage sur la carte."],"termsTitle":"JOUE COMME TU VEUX","terms":["Fonctionne hors ligne, en portrait ou en paysage.","Sans compte, sans abonnement.","Sans pub imposée ni bannière.","Les vidéos récompensées et les achats intégrés sont facultatifs."],"closing":["Regarde le labyrinthe une dernière fois.","Puis fie-toi à ta mémoire."],"caps":["Mémorise le labyrinthe","Fie-toi à ta mémoire","Évite l'ombre du Minotaure","Explore 4 ères antiques","Une mécanique par ère","Maîtrise 100 niveaux","Échappe-toi vers la lumière","Hors ligne · Sans pub imposée"],"ui":{"cta":"Télécharger dans l'App Store","note":"Gratuit · iPhone","privacy":"Politique de confidentialité","support":"Assistance","press":"Kit presse","contact":"Contact","shots":"Captures d'écran"}},"de":{"name":"Lumenaze: 3D Labyrinth Rätsel","subtitle":"Antikes Gedächtnis-Denkspiel","promo":"Präge dir das Labyrinth von oben ein und tauche in den Nebel, bevor dein Licht erlischt. 100 Level in 4 antiken Epochen. Offline, ohne Konto und ohne Zwangswerbung.","head":["Präg dir das Labyrinth ein","Jetzt vertrau deinem Gedächtnis"],"hook":["Du hast wenige Sekunden, um dir das Labyrinth einzuprägen.","Dann taucht die Kamera zwischen seine Mauern.","Findest du den Ausgang, bevor dein Licht erlischt?"],"erasTitle":"100 LEVEL IN VIER ANTIKEN EPOCHEN","eras":[{"name":"Göbeklitepe und Çatalhöyük","text":"Drehbare Steinpfeiler öffnen einen Durchgang und schließen einen anderen."},{"name":"Sumer und Babylon","text":"Druckplatten leiten das Wasser von einem Kanal in den anderen."},{"name":"Altes Ägypten","text":"Berühre die Sonnenscheibe und erreiche das Tor, bevor es sich schließt."},{"name":"Minoisches Kreta und antikes Griechenland","text":"Halte dich vom Schatten des Minotaurus fern. Bei Berührung entzieht er dir Licht."}],"masterTitle":"MEISTERE JEDES LABYRINTH","master":["Hol dir bis zu drei Sterne pro Level.","Schlage die Zeit des Tempelmeisters.","Sieh dir deinen Lauf als schnelle Wiederholung von oben an.","Schalte 12 Kugel-Designs frei.","Verfolge deine Reise auf der Karte."],"termsTitle":"SPIELE, WIE DU WILLST","terms":["Funktioniert offline, im Hoch- oder Querformat.","Kein Konto, kein Abo.","Keine Zwangswerbung und keine Banner.","Belohnungsvideos und In-App-Käufe sind optional."],"closing":["Wirf einen letzten Blick auf das Labyrinth.","Dann vertrau deinem Gedächtnis."],"caps":["Präg dir das Labyrinth ein","Jetzt vertrau deinem Gedächtnis","Weiche dem Minotaurus aus","Entdecke 4 antike Epochen","Neue Mechaniken je Epoche","Meistere 100 Level","Entkomme ins Licht","Offline · Keine Zwangswerbung"],"ui":{"cta":"Laden im App Store","note":"Kostenlos · iPhone","privacy":"Datenschutz","support":"Support","press":"Pressemappe","contact":"Kontakt","shots":"Screenshots"}},"ja":{"name":"Lumenaze: 3D記憶迷路パズル","subtitle":"古代遺跡を駆け抜ける脳トレ迷宮","promo":"上空から迷路を記憶し、光が消える前に霧の回廊を駆け抜けよう。4つの古代文明・全100ステージ。オフライン対応、強制広告なし、アカウント登録も不要です。","head":["迷路を記憶せよ","あとは記憶が頼り"],"hook":["迷路を覚える時間は、ほんの数秒。","次の瞬間、カメラは石壁の間へ飛び込みます。","光が消える前に、出口を見つけられますか？"],"erasTitle":"4つの古代文明・全100ステージ","eras":[{"name":"ギョベクリ・テペとチャタル・ヒュユク","text":"回転する石柱が、ある通路を開き、別の通路を閉ざします。"},{"name":"シュメールとバビロン","text":"感圧板で水を別の水路へ流します。"},{"name":"古代エジプト","text":"太陽の円盤に触れ、門が閉まる前に通り抜けましょう。"},{"name":"ミノア文明と古代ギリシャ","text":"迷宮を巡回するミノタウロスの影に触れると、光を奪われます。"}],"masterTitle":"すべての迷路を極める","master":["各ステージで最大3つ星を獲得","「神殿の達人」のタイムに挑戦","自分の走りを上空からの早送りリプレイで確認","12種類の球のスキンをアンロック","旅のマップで進み具合を確認"],"termsTitle":"好きなスタイルで遊ぶ","terms":["オフラインで遊べます。縦向き・横向きの両方に対応","アカウント登録もサブスクリプションも不要","強制広告もバナー広告もありません","動画リワード広告とアプリ内課金は任意です"],"closing":["最後にもう一度、迷路を見渡して。","あとは、自分の記憶を信じるだけです。"],"caps":["迷路を記憶せよ","あとは記憶が頼り","ミノタウロスの影をかわせ","4つの古代文明を巡る","時代ごとに新しい仕掛け","全100ステージに挑め","光の中へ脱出","オフライン対応・強制広告なし"],"ui":{"cta":"App Storeからダウンロード","note":"無料 · iPhone","privacy":"プライバシーポリシー","support":"サポート","press":"プレスキット","contact":"お問い合わせ","shots":"スクリーンショット"}}};
+const LANGS=["en","tr","es","fr","de","ja"];
+function pick(){const q=new URLSearchParams(location.search).get('lang');if(LANGS.includes(q))return q;for(const l of (navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'])){const c=String(l).slice(0,2).toLowerCase();if(LANGS.includes(c))return c;}return 'en';}
+function get(o,p){return p.split('.').reduce((a,k)=>a==null?a:a[k],o);}
+function render(l,push){const d=D[l];document.documentElement.lang=l;document.title=d.name;
+  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;let v=get(d,k);if(v==null)return;if(k.indexOf('head.')===0&&!/[.!?。！？]$/.test(v))v+=(l==='ja'?'':'.');e.textContent=v;});
+  document.querySelectorAll('[data-shot]').forEach(e=>{const i=+e.dataset.shot;e.src='img/'+l+'/'+i+'.jpg';e.alt=d.caps[i-1];});
+  const v=document.getElementById('vid');if(v.getAttribute('src')!=='video/'+l+'.mp4'){v.poster='video/'+l+'.jpg';v.src='video/'+l+'.mp4';v.load();const p=v.play();if(p&&p.catch)p.catch(()=>{});}
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+  if(push)history.replaceState(null,'','?lang='+l);}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>render(b.dataset.lang,true)));
+const first=pick();if(first!=='en')render(first,false);
+</script>
+</body>
+</html>
